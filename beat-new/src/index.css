@@ -1,0 +1,267 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Anton', 'Oswald', sans-serif;
+  --font-body: 'Inter Tight', system-ui, -apple-system, sans-serif;
+  --font-hand: 'Nothing You Could Do', cursive;
+
+  --stage-dark: #14110e;
+  --stage-espresso: #1e1813;
+  --pulse-gold: #ffd400;
+  --pulse-amber: #ff6b1a;
+  --paper-cream: #f4f1ea;
+  --paper-warm: #fdfbe8;
+  --ink: #16110a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--stage-dark);
+  color: var(--ink);
+  font-family: var(--font-body);
+  scroll-behavior: auto;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--stage-dark);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Sweet-Tape-style scrollbar */
+::-webkit-scrollbar {
+  width: 11px;
+}
+::-webkit-scrollbar-track {
+  background: var(--stage-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--pulse-gold);
+  border-radius: 999px;
+  border: 2px solid var(--stage-dark);
+}
+
+/* Display typography helper matching Futura PT Condensed poster stacks */
+.font-poster {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.84;
+}
+
+/* Crumpled tactile paper overlay on colored sections */
+.paper-surface {
+  position: relative;
+}
+.paper-surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.14;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 360 360' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04' numOctaves='4' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='1.8'%3E%3CfeDistantLight azimuth='55' elevation='60'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)'/%3E%3C/svg%3E");
+  background-size: 360px 360px;
+}
+
+.paper-surface-dark {
+  position: relative;
+}
+.paper-surface-dark::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.08;
+  mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 360 360' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='darkPaper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23darkPaper)'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+}
+
+/* Signature Perforated Tag Pill (3 vertical dots on left edge) */
+.perf-tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  padding: 0.55rem 0.9rem 0.55rem 1.55rem;
+  border-radius: 6px;
+  font-size: clamp(0.76rem, 1.05vw, 1rem);
+  box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.35);
+}
+.perf-tag::before {
+  content: '';
+  position: absolute;
+  left: 0.55rem;
+  top: 22%;
+  bottom: 22%;
+  width: 4px;
+  background-image: radial-gradient(circle, currentColor 42%, transparent 45%);
+  background-repeat: repeat-y;
+  background-size: 4px 33.333%;
+  opacity: 0.72;
+}
+
+/* Signature Circular Dotted EXPLORE Sticker CTA with spinning border + ripple */
+.explore-sticker {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  width: clamp(110px, 10.5vw, 152px);
+  height: clamp(110px, 10.5vw, 152px);
+  border-radius: 50%;
+  background: #ffffff;
+  color: #14110e;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: clamp(1.05rem, 1.55vw, 1.45rem);
+  letter-spacing: 0.03em;
+  border: none;
+  cursor: pointer;
+  transform: rotate(8deg);
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.45);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: visible;
+}
+.explore-sticker::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  border: 2.5px dotted #14110e;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.explore-sticker::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--pulse-gold);
+  opacity: 0;
+  transform: scale(0.85);
+  transition: transform 0.65s ease-out, opacity 0.5s ease-out;
+  pointer-events: none;
+}
+.explore-sticker:hover {
+  transform: rotate(0deg) scale(1.07);
+}
+.explore-sticker:hover::before {
+  transform: rotate(36deg);
+}
+.explore-sticker:hover::after {
+  opacity: 0.7;
+  transform: scale(1.26);
+}
+.explore-sticker .arrow-disc {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--pulse-gold);
+  color: #14110e;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.explore-sticker:hover .arrow-disc {
+  transform: rotate(45deg);
+}
+
+/* Swallowtail notch for PULL ME menu ribbon */
+.pull-tab-ribbon {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+}
+
+/* Jagged tape-strip ends */
+.tape-strip {
+  background: rgba(255, 212, 0, 0.72);
+  box-shadow: 0 4px 10px -4px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(2px);
+  clip-path: polygon(
+    0% 6%,
+    3% 0%,
+    97% 2%,
+    100% 8%,
+    98% 92%,
+    95% 100%,
+    4% 96%,
+    0% 90%
+  );
+}
+
+/* Realistic vertical torn cardboard edge */
+.cardboard-cutout {
+  background: linear-gradient(155deg, #c9a271 0%, #b38956 58%, #9b7242 100%);
+  box-shadow: 0 24px 55px -18px rgba(0, 0, 0, 0.55);
+  position: relative;
+}
+
+/* Binder clip yellow sticky note */
+.sticky-note-card {
+  background: linear-gradient(165deg, #fff580 0%, #ffe642 100%);
+  color: #16110a;
+  box-shadow: 0 20px 44px -18px rgba(0, 0, 0, 0.5);
+}
+
+/* Dotted perf line */
+.perf-line-x {
+  border-top: 2px dotted currentColor;
+}
+.perf-line-y {
+  border-left: 2px dotted currentColor;
+}
+
+/* Giant poster section smooth ticker */
+@keyframes shimmerSheen {
+  0% { transform: translateX(-140%) skewX(-20deg); }
+  100% { transform: translateX(220%) skewX(-20deg); }
+}
+.preloader-sheen {
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+  animation: shimmerSheen 1.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Reduced motion safety */
+@media (prefers-reduced-motion: reduce) {
+  .explore-sticker,
+  .explore-sticker::before,
+  .explore-sticker::after,
+  .preloader-sheen {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Lenis smooth scroll integration */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}

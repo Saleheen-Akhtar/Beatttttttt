@@ -1,0 +1,41 @@
+.preloader-shell {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #050505;
+  z-index: 999999;
+  overflow: hidden;
+}
+
+.preloader-logo {
+  width: clamp(240px, 30vw, 420px);
+  height: auto;
+  animation: logoFloat 2s ease-in-out infinite;
+  filter: none;
+  z-index: 2;
+  position: relative;
+}
+
+.preloader-invert-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 5, 5, 0.35);
+  mix-blend-mode: normal;
+  z-index: 1;
+  pointer-events: none;
+}
+
+@keyframes logoFloat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader-logo {
+    animation: none;
+    opacity: 1;
+    transition: opacity 0.5s ease;
+  }
+}
